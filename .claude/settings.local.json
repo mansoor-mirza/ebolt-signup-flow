@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(ng version:*)",
+      "Bash(ng new:*)",
+      "Bash(ng add:*)",
+      "Bash(ng build:*)",
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(ng serve:*)"
+    ]
+  }
+}

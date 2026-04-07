@@ -1,0 +1,172 @@
+/* ── Reset & base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(180deg,
+    #7bbde0 0%,
+    #95cce8 18%,
+    #aed8ef 38%,
+    #c4e5f5 58%,
+    #d8eef8 75%,
+    #e6f4fb 88%,
+    #f0f8fd 100%
+  );
+}
+
+/* ── Cloud animation ──────────────────────────────────────────── */
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100vw); }
+}
+
+.clouds-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cloud { position: absolute; will-change: transform; }
+.c1 { animation: drift 60s linear infinite; }
+.c2 { animation: drift 42s linear infinite; }
+.c3 { animation: drift 75s linear infinite; }
+.c4 { animation: drift 50s linear infinite; }
+.c5 { animation: drift 65s linear infinite; }
+.c6 { animation: drift 38s linear infinite; }
+
+/* ── NG-ZORRO global overrides ────────────────────────────────── */
+
+/* Input group — glass effect */
+.ant-input-affix-wrapper {
+  background: rgba(240, 250, 255, 0.72) !important;
+  border: 1.5px solid rgba(210, 235, 250, 0.9) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s !important;
+  padding: 10px 14px !important;
+
+  &:hover {
+    border-color: rgba(150, 195, 235, 0.9) !important;
+  }
+
+  &:focus,
+  &.ant-input-affix-wrapper-focused {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(100, 170, 225, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(90, 160, 220, 0.18) !important;
+  }
+
+  &.ant-input-affix-wrapper-status-error {
+    border-color: rgba(248, 113, 113, 0.75) !important;
+    background: rgba(255, 245, 245, 0.75) !important;
+
+    &:focus,
+    &.ant-input-affix-wrapper-focused {
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18) !important;
+    }
+  }
+
+  .ant-input {
+    background: transparent !important;
+    font-size: 14px !important;
+    color: #1a1a1a !important;
+    &::placeholder { color: rgba(107, 114, 128, 0.75); }
+  }
+
+  .ant-input-prefix {
+    color: rgba(107, 114, 128, 0.65);
+    margin-right: 10px;
+    font-size: 15px;
+  }
+
+  .ant-input-suffix {
+    color: rgba(107, 114, 128, 0.65);
+    font-size: 15px;
+    cursor: pointer;
+    transition: color 0.15s;
+    &:hover { color: rgba(55, 65, 81, 0.9); }
+  }
+}
+
+/* Primary button — dark */
+.ant-btn-primary {
+  background: #1a1a1a !important;
+  border-color: #1a1a1a !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  height: auto !important;
+  padding: 12px 20px !important;
+  font-size: 14px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  transition: background 0.15s, box-shadow 0.15s !important;
+
+  &:hover,
+  &:focus {
+    background: #2d2d2d !important;
+    border-color: #2d2d2d !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24) !important;
+  }
+
+  &:active {
+    background: #000 !important;
+    border-color: #000 !important;
+  }
+
+  &.success-state {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    box-shadow: 0 4px 16px rgba(22, 163, 74, 0.3) !important;
+  }
+}
+
+/* Default (ghost) button — social */
+.ant-btn-default {
+  border-radius: 12px !important;
+  height: auto !important;
+  padding: 11px 0 !important;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s !important;
+  box-shadow: 0 1px 6px rgba(80, 130, 180, 0.1) !important;
+
+  &:hover {
+    background: #fff !important;
+    border-color: rgba(255, 255, 255, 0.96) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(80, 130, 180, 0.14) !important;
+  }
+
+  &:active {
+    transform: translateY(0) !important;
+  }
+}
+
+/* Divider */
+.ant-divider-with-text {
+  color: rgba(156, 163, 175, 0.9) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  border-block-start-color: rgba(209, 213, 219, 0.6) !important;
+
+  &::before,
+  &::after {
+    border-block-start-color: rgba(209, 213, 219, 0.6) !important;
+  }
+}
+
+/* Form item spacing */
+.ant-form-item {
+  margin-bottom: 14px !important;
+}
+
+.ant-form-item-explain-error {
+  font-size: 12px !important;
+  margin-top: 4px !important;
+  padding-left: 2px;
+}
